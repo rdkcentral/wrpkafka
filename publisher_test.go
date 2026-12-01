@@ -316,7 +316,7 @@ func TestEventListeners(t *testing.T) {
 		time.Sleep(10 * time.Millisecond)
 
 		assert.NotEmpty(t, events)
-		assert.Nil(t, events[0].Error)
+		assert.NoError(t, events[0].Error)
 	})
 
 	t.Run("initial listeners are registered on Start", func(t *testing.T) {
@@ -359,7 +359,8 @@ func TestEventListeners(t *testing.T) {
 			QualityOfService: 10,
 		}
 
-		p.Produce(context.Background(), msg)
+		_, err = p.Produce(context.Background(), msg)
+		require.NoError(t, err)
 		time.Sleep(10 * time.Millisecond)
 
 		assert.True(t, called.Load())
@@ -435,7 +436,7 @@ func TestConfigConcurrency(t *testing.T) {
 				newConfig := DynamicConfig{
 					TopicMap: []TopicRoute{{Pattern: "*", Topic: fmt.Sprintf("topic-%d", idx)}},
 				}
-				p.UpdateConfig(newConfig)
+				assert.NoError(t, p.UpdateConfig(newConfig))
 			}
 		}(i)
 	}
@@ -931,7 +932,7 @@ func TestProduceAsyncErrors(t *testing.T) {
 					if event.Error != nil {
 						assert.Equal(t, tt.simulatedError, event.Error, "Error event should contain the simulated error")
 						assert.NotEmpty(t, event.ErrorType, "Error event should have ErrorType set")
-						assert.True(t, event.Duration > 0, "Error event should have Duration > 0")
+						assert.Positive(t, event.Duration, "Error event should have Duration > 0")
 					}
 				}
 			}
@@ -943,7 +944,7 @@ func TestProduceAsyncErrors(t *testing.T) {
 					if event.Error == nil {
 						successFound = true
 						assert.Empty(t, event.ErrorType, "Success event should have empty ErrorType")
-						assert.True(t, event.Duration > 0, "Success event should have Duration > 0")
+						assert.Positive(t, event.Duration, "Success event should have Duration > 0")
 						break
 					}
 				}

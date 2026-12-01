@@ -2,23 +2,55 @@
 # SPDX-License-Identifier: Apache-2.0
 ---
 version: "2"
+run:
+  # Lint the integration tests too; they are behind a build tag.
+  build-tags:
+    - integration
 linters:
   enable:
+    - asasalint
+    - bidichk
     - bodyclose
+    - copyloopvar
     - dupl
+    - durationcheck
+    - errchkjson
     - errorlint
+    - exhaustive
+    - forcetypeassert
+    - gocheckcompilerdirectives
     - gosec
+    - makezero
+    - mirror
     - misspell
+    - nilerr
+    - nilnesserr
+    - nolintlint
     - prealloc
+    - predeclared
+    - reassign
+    - recvcheck
+    - testifylint
+    - thelper
     - unconvert
-  disable:
-    - errcheck
-    - ineffassign
+    - usestdlibvars
+    - usetesting
+    - wastedassign
   settings:
     errorlint:
       errorf: false
+    exhaustive:
+      default-signifies-exhaustive: true
     misspell:
       locale: US
+    nolintlint:
+      require-specific: true
+    testifylint:
+      enable-all: true
+      disable:
+        # Style preferences, not correctness checks.
+        - require-error
+        - suite-dont-use-pkg
   exclusions:
     generated: lax
     presets:
@@ -29,6 +61,7 @@ linters:
     rules:
       - linters:
           - dupl
+          - forcetypeassert
           - funlen
           - gosec
         path: _test.go
@@ -41,6 +74,9 @@ linters:
       - builtin$
       - examples$
 formatters:
+  enable:
+    - gofmt
+    - goimports
   exclusions:
     generated: lax
     paths:
