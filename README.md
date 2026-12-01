@@ -5,12 +5,15 @@
 
 A high-performance Go library for publishing [WRP](https://github.com/xmidt-org/wrp-go) messages to Apache Kafka.
 
-[![Build Status](https://github.com/xmidt-org/wrpkafka/actions/workflows/ci.yml/badge.svg)](https://github.com/xmidt-org/wrpkafka/actions/workflows/ci.yml)
-[![codecov.io](http://codecov.io/github/xmidt-org/wrpkafka/coverage.svg?branch=main)](http://codecov.io/github/xmidt-org/wrpkafka?branch=main)
-[![Go Report Card](https://goreportcard.com/badge/github.com/xmidt-org/wrpkafka)](https://goreportcard.com/report/github.com/xmidt-org/wrpkafka)
-[![Apache V2 License](https://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/xmidt-org/wrpkafka/blob/main/LICENSE)
-[![GitHub Release](https://img.shields.io/github/release/xmidt-org/wrpkafka.svg)](https://github.com/xmidt-org/wrpkafka/releases)
-[![Go Reference](https://pkg.go.dev/badge/github.com/xmidt-org/wrpkafka.svg)](https://pkg.go.dev/github.com/xmidt-org/wrpkafka)
+[![Build Status](https://github.com/rdkcentral/wrpkafka/actions/workflows/ci.yml/badge.svg)](https://github.com/rdkcentral/wrpkafka/actions/workflows/ci.yml)
+[![Apache V2 License](https://img.shields.io/badge/license-Apache%20V2-blue.svg)](https://github.com/rdkcentral/wrpkafka/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/release/rdkcentral/wrpkafka.svg)](https://github.com/rdkcentral/wrpkafka/releases)
+[![Go Reference](https://pkg.go.dev/badge/github.com/rdkcentral/wrpkafka.svg)](https://pkg.go.dev/github.com/rdkcentral/wrpkafka)
+
+> [!NOTE]
+> This repository moved from [xmidt-org/wrpkafka](https://github.com/xmidt-org/wrpkafka).
+> The Go module path is now `github.com/rdkcentral/wrpkafka`. To migrate, change
+> imports of `github.com/xmidt-org/wrpkafka` to `github.com/rdkcentral/wrpkafka`.
 
 ## Summary
 
@@ -37,7 +40,7 @@ wrpkafka provides a production-ready publisher for routing [WRP (Web Routing Pro
 ## Install
 
 ```bash
-go get github.com/xmidt-org/wrpkafka
+go get github.com/rdkcentral/wrpkafka
 ```
 
 Requires Go 1.21+ (for generics support in `atomic.Pointer[T]`).
@@ -52,7 +55,7 @@ import (
     "log"
 
     "github.com/xmidt-org/wrp-go/v5"
-    "github.com/xmidt-org/wrpkafka"
+    "github.com/rdkcentral/wrpkafka"
 )
 
 func main() {
@@ -96,10 +99,10 @@ func main() {
 }
 ```
 
-See the [package examples](https://pkg.go.dev/github.com/xmidt-org/wrpkafka#pkg-examples) for topic routing, sharding strategies, dynamic configuration, headers, observability, and error handling.
+See the [package examples](https://pkg.go.dev/github.com/rdkcentral/wrpkafka#pkg-examples) for topic routing, sharding strategies, dynamic configuration, headers, observability, and error handling.
 
 Additional documentation:
-- [API Reference](https://pkg.go.dev/github.com/xmidt-org/wrpkafka) - Complete GoDoc
+- [API Reference](https://pkg.go.dev/github.com/rdkcentral/wrpkafka) - Complete GoDoc
 - [TESTING.md](TESTING.md) - Testing guide with unit and integration tests
 - [Design Proposal](docs/proposal.md) - Architecture and design decisions
 

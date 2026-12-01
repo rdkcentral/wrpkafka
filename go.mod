@@ -1,4 +1,4 @@
-module github.com/xmidt-org/wrpkafka
+module github.com/rdkcentral/wrpkafka
 
 go 1.26.5
 

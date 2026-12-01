@@ -8,7 +8,6 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 	"github.com/xmidt-org/wrp-go/v5"
 )
 
@@ -98,7 +97,7 @@ func TestTopicRoute_Validate(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		tt := tt
+
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			err := tt.route.validate()
@@ -330,6 +329,7 @@ func TestSelectTopic(t *testing.T) {
 			},
 			msg: &wrp.Message{Source: "mac:112233445566"},
 			verify: func(t *testing.T, route *TopicRoute, got Topic) {
+				t.Helper()
 				assert.NotEmpty(t, got.Name)
 				// Verify it's one of the configured topics
 				assert.Contains(t, route.Topics, got.Name)
@@ -348,6 +348,7 @@ func TestSelectTopic(t *testing.T) {
 				Metadata: map[string]string{"region": "us-west"},
 			},
 			verify: func(t *testing.T, route *TopicRoute, got Topic) {
+				t.Helper()
 				assert.NotEmpty(t, got.Name)
 				assert.Contains(t, route.Topics, got.Name)
 			},
@@ -398,7 +399,7 @@ func TestSelectRoundRobin_Concurrency(t *testing.T) {
 			defer func() { done <- struct{}{} }()
 			for j := 0; j < iterations; j++ {
 				topic := route.selectRoundRobin()
-				require.NotEmpty(t, topic)
+				assert.NotEmpty(t, topic)
 			}
 		}()
 	}

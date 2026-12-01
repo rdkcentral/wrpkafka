@@ -4,7 +4,6 @@
 package wrpkafka
 
 import (
-	"errors"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -28,14 +27,14 @@ func (s *HashKeyProviderSuite) TestParseHashKey_None() {
 	hashKey, err := ParseHashKey("none")
 	assert.NoError(s.T(), err)
 	assert.Equal(s.T(), HashKeyNone, hashKey.Name)
-	assert.Equal(s.T(), "", hashKey.MetadataField)
+	assert.Empty(s.T(), hashKey.MetadataField)
 }
 
 func (s *HashKeyProviderSuite) TestParseHashKey_None_CaseInsensitive() {
 	hashKey, err := ParseHashKey("NONE")
 	assert.NoError(s.T(), err)
 	assert.Equal(s.T(), HashKeyNone, hashKey.Name)
-	assert.Equal(s.T(), "", hashKey.MetadataField)
+	assert.Empty(s.T(), hashKey.MetadataField)
 }
 
 func (s *HashKeyProviderSuite) TestParseHashKey_Metadata_Default() {
@@ -70,20 +69,20 @@ func (s *HashKeyProviderSuite) TestParseHashKey_Source() {
 	hashKey, err := ParseHashKey("source")
 	assert.NoError(s.T(), err)
 	assert.Equal(s.T(), HashKeySource, hashKey.Name)
-	assert.Equal(s.T(), "", hashKey.MetadataField)
+	assert.Empty(s.T(), hashKey.MetadataField)
 }
 
 func (s *HashKeyProviderSuite) TestParseHashKey_Source_CaseInsensitive() {
 	hashKey, err := ParseHashKey("SOURCE")
 	assert.NoError(s.T(), err)
 	assert.Equal(s.T(), HashKeySource, hashKey.Name)
-	assert.Equal(s.T(), "", hashKey.MetadataField)
+	assert.Empty(s.T(), hashKey.MetadataField)
 }
 
 func (s *HashKeyProviderSuite) TestParseHashKey_Invalid() {
 	hashKey, err := ParseHashKey("invalid")
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrInvalidHashKeyType))
+	assert.ErrorIs(s.T(), err, ErrInvalidHashKeyType)
 	assert.Equal(s.T(), HashKey{}, hashKey)
 }
 
@@ -95,7 +94,7 @@ func (s *HashKeyProviderSuite) TestGetHashKey_None() {
 	hashKey := HashKey{Name: HashKeyNone}
 	key, err := hashKey.GetHashKey(msg)
 	assert.NoError(s.T(), err)
-	assert.Equal(s.T(), "", key)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_Valid() {
@@ -135,8 +134,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_NilMetadata() {
 	hashKey := HashKey{Name: HashKeyMetadata, MetadataField: DefaultMetadataKeyField}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrEmptyHashKey))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrEmptyHashKey)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_EmptyValue() {
@@ -146,8 +145,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_EmptyValue() {
 	hashKey := HashKey{Name: HashKeyMetadata, MetadataField: DefaultMetadataKeyField}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrEmptyHashKey))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrEmptyHashKey)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_MissingField() {
@@ -157,8 +156,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_MissingField() {
 	hashKey := HashKey{Name: HashKeyMetadata, MetadataField: DefaultMetadataKeyField}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrEmptyHashKey))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrEmptyHashKey)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_Valid_LeadingSlash() {
@@ -178,8 +177,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_Empty_LeadingSlash() {
 	hashKey := HashKey{Name: HashKeyMetadata, MetadataField: DefaultMetadataKeyField}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrEmptyHashKey))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrEmptyHashKey)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_EmptyFieldName() {
@@ -190,7 +189,7 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Metadata_EmptyFieldName() {
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
 	assert.Contains(s.T(), err.Error(), "metadata key field cannot be empty")
-	assert.Equal(s.T(), "", key)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Source_Valid() {
@@ -210,8 +209,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Source_EmptySource() {
 	hashKey := HashKey{Name: HashKeySource}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrEmptyHashKey))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrEmptyHashKey)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_Source_InvalidFormat() {
@@ -222,7 +221,7 @@ func (s *HashKeyProviderSuite) TestGetHashKey_Source_InvalidFormat() {
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
 	assert.Contains(s.T(), err.Error(), "failed to parse device ID from source")
-	assert.Equal(s.T(), "", key)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestGetHashKey_InvalidKeyType() {
@@ -232,8 +231,8 @@ func (s *HashKeyProviderSuite) TestGetHashKey_InvalidKeyType() {
 	hashKey := HashKey{Name: HashKeyType("invalid"), MetadataField: DefaultMetadataKeyField}
 	key, err := hashKey.GetHashKey(msg)
 	assert.Error(s.T(), err)
-	assert.True(s.T(), errors.Is(err, ErrInvalidHashKeyType))
-	assert.Equal(s.T(), "", key)
+	assert.ErrorIs(s.T(), err, ErrInvalidHashKeyType)
+	assert.Empty(s.T(), key)
 }
 
 // Integration tests - combining ParseHashKey and GetHashKey
@@ -270,7 +269,7 @@ func (s *HashKeyProviderSuite) TestIntegration_ParseAndExtract_None() {
 	}
 	key, err := hashKey.GetHashKey(msg)
 	assert.NoError(s.T(), err)
-	assert.Equal(s.T(), "", key)
+	assert.Empty(s.T(), key)
 }
 
 func (s *HashKeyProviderSuite) TestIntegration_ParseAndExtract_Default() {

@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/wrpkafka"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/xmidt-org/wrp-go/v5"
-	"github.com/xmidt-org/wrpkafka"
 )
 
 // TestIntegration_BasicPublish tests basic message publishing to Kafka.
@@ -241,9 +241,9 @@ func TestIntegration_RoundRobinSharding(t *testing.T) {
 	assert.Equal(t, numMessages, total, "All messages should be received")
 
 	// Verify even distribution (each shard should get 3 messages)
-	assert.Equal(t, 3, len(shard0), "shard-0 should have 3 messages")
-	assert.Equal(t, 3, len(shard1), "shard-1 should have 3 messages")
-	assert.Equal(t, 3, len(shard2), "shard-2 should have 3 messages")
+	assert.Len(t, shard0, 3, "shard-0 should have 3 messages")
+	assert.Len(t, shard1, 3, "shard-1 should have 3 messages")
+	assert.Len(t, shard2, 3, "shard-2 should have 3 messages")
 }
 
 // TestIntegration_DeviceIDSharding tests device ID-based sharding.
@@ -287,15 +287,15 @@ func TestIntegration_DeviceIDSharding(t *testing.T) {
 	shardsWithMessages := 0
 	if len(shard0) > 0 {
 		shardsWithMessages++
-		assert.Equal(t, 5, len(shard0), "All messages should be in one shard")
+		assert.Len(t, shard0, 5, "All messages should be in one shard")
 	}
 	if len(shard1) > 0 {
 		shardsWithMessages++
-		assert.Equal(t, 5, len(shard1), "All messages should be in one shard")
+		assert.Len(t, shard1, 5, "All messages should be in one shard")
 	}
 	if len(shard2) > 0 {
 		shardsWithMessages++
-		assert.Equal(t, 5, len(shard2), "All messages should be in one shard")
+		assert.Len(t, shard2, 5, "All messages should be in one shard")
 	}
 
 	assert.Equal(t, 1, shardsWithMessages, "Messages from same device should go to exactly one shard")
@@ -346,7 +346,7 @@ func TestIntegration_EventListeners(t *testing.T) {
 
 	assert.Equal(t, "test-event", event.EventType)
 	assert.Equal(t, "listener-test", event.Topic)
-	assert.Equal(t, "", event.TopicShardStrategy) // TopicShardNone for single-topic routes
+	assert.Empty(t, event.TopicShardStrategy) // TopicShardNone for single-topic routes
 	assert.NoError(t, event.Error)
 	assert.Empty(t, event.ErrorType)
 	assert.Greater(t, event.Duration, time.Duration(0))

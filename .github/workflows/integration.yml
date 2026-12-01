@@ -45,11 +45,3 @@ jobs:
 
       - name: Run integration tests
         run: make test-integration
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        if: always()
-        with:
-          files: ./coverage.out,./coverage-integration.out
-          flags: integration
-          name: integration-coverage

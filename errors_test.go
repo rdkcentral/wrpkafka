@@ -29,7 +29,7 @@ func TestErrors(t *testing.T) {
 		}
 
 		for _, sentinel := range sentinels {
-			me, ok := sentinel.(*metricError) // nolint:errorlint
+			me, ok := sentinel.(*metricError) //nolint:errorlint
 			assert.True(t, ok, "sentinel should be *metricError")
 			assert.NotEmpty(t, me.message, "sentinel should have message")
 			assert.NotEmpty(t, me.metric, "sentinel should have metric type")
@@ -43,12 +43,12 @@ func TestErrors(t *testing.T) {
 
 		// Wrapped error should match sentinel
 		wrapped := errors.Join(ErrEncoding, fmt.Errorf("msgpack failed"))
-		assert.True(t, errors.Is(wrapped, ErrEncoding))
-		assert.False(t, errors.Is(wrapped, ErrBroker))
+		assert.ErrorIs(t, wrapped, ErrEncoding)
+		assert.NotErrorIs(t, wrapped, ErrBroker)
 
 		// Multiple wrapping
 		doubleWrapped := fmt.Errorf("outer: %w", wrapped)
-		assert.True(t, errors.Is(doubleWrapped, ErrEncoding))
+		assert.ErrorIs(t, doubleWrapped, ErrEncoding)
 	})
 
 	t.Run("error types for metrics", func(t *testing.T) {
@@ -83,18 +83,18 @@ func TestErrors(t *testing.T) {
 		t.Parallel()
 
 		// Sentinel should match itself
-		assert.True(t, errors.Is(ErrEncoding, ErrEncoding))
+		assert.ErrorIs(t, ErrEncoding, ErrEncoding) //nolint:testifylint // verifies a sentinel matches itself
 
 		// Different sentinels should not match
-		assert.False(t, errors.Is(ErrEncoding, ErrBroker))
+		assert.NotErrorIs(t, ErrEncoding, ErrBroker)
 
 		// New *metricError with same metric should NOT match sentinel
 		// (only pointer equality should work)
 		newErr := &metricError{metric: "encoding_error", message: "test"}
-		assert.False(t, errors.Is(newErr, ErrEncoding))
+		assert.NotErrorIs(t, newErr, ErrEncoding)
 
 		// nil should not match
-		assert.False(t, errors.Is(nil, ErrEncoding))
-		assert.False(t, errors.Is(ErrEncoding, nil))
+		assert.NotErrorIs(t, nil, ErrEncoding)
+		assert.NotErrorIs(t, ErrEncoding, nil)
 	})
 }

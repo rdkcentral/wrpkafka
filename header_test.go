@@ -29,6 +29,7 @@ func TestBuildHeaders(t *testing.T) {
 			msg:       &wrp.Message{},
 			wantCount: 2,
 			checkHeaders: func(t *testing.T, headers []kgo.RecordHeader) {
+				t.Helper()
 				hasHeader(t, headers, "X-Service", "my-service")
 				hasHeader(t, headers, "X-Region", "us-west-2")
 			},
@@ -47,6 +48,7 @@ func TestBuildHeaders(t *testing.T) {
 			},
 			wantCount: 3,
 			checkHeaders: func(t *testing.T, headers []kgo.RecordHeader) {
+				t.Helper()
 				hasHeader(t, headers, "X-Source", "mac:112233445566")
 				hasHeader(t, headers, "X-Destination", "event:online")
 				hasHeader(t, headers, "X-TxnUUID", "12345-67890")
@@ -63,6 +65,7 @@ func TestBuildHeaders(t *testing.T) {
 			},
 			wantCount: 2,
 			checkHeaders: func(t *testing.T, headers []kgo.RecordHeader) {
+				t.Helper()
 				hasHeader(t, headers, "X-Service", "my-service")
 				hasHeader(t, headers, "X-Source", "mac:112233445566")
 			},
@@ -79,6 +82,7 @@ func TestBuildHeaders(t *testing.T) {
 			},
 			wantCount: 1, // Only X-Source should be present
 			checkHeaders: func(t *testing.T, headers []kgo.RecordHeader) {
+				t.Helper()
 				hasHeader(t, headers, "X-Source", "mac:112233445566")
 				if hasHeaderKey(headers, "X-TxnID") {
 					t.Error("X-TxnID should not be present (empty field)")
