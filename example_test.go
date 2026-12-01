@@ -10,8 +10,8 @@ import (
 	"log"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/rdkcentral/wrpkafka"
 	"github.com/xmidt-org/wrp-go/v5"
-	"github.com/xmidt-org/wrpkafka"
 )
 
 // Example demonstrates basic usage of the wrpkafka publisher.

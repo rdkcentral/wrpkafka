@@ -5,7 +5,7 @@
 
 ## Executive Summary
 
-A reusable Go library (`github.com/xmidt-org/wrpkafka`) that publishes WRP (Web Routing Protocol) messages to Kafka topics using the [franz-go](https://github.com/twmb/franz-go) client library. Initially designed for Talaria integration, the library provides a high-throughput, reliable event streaming mechanism that can run alongside existing delivery systems. The library is decoupled from specific metrics and logging frameworks, making it suitable for various applications beyond Talaria.
+A reusable Go library (`github.com/rdkcentral/wrpkafka`) that publishes WRP (Web Routing Protocol) messages to Kafka topics using the [franz-go](https://github.com/twmb/franz-go) client library. Initially designed for Talaria integration, the library provides a high-throughput, reliable event streaming mechanism that can run alongside existing delivery systems. The library is decoupled from specific metrics and logging frameworks, making it suitable for various applications beyond Talaria.
 
 **Key Features:**
 - Single `Produce()` method with WRP QoS-aware routing:
@@ -84,7 +84,7 @@ package main
 
 import (
     "github.com/xmidt-org/wrp-go/v3"
-    "github.com/xmidt-org/wrpkafka"
+    "github.com/rdkcentral/wrpkafka"
     "go.uber.org/zap"
 )
 

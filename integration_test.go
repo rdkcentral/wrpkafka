@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/wrpkafka"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/xmidt-org/wrp-go/v5"
-	"github.com/xmidt-org/wrpkafka"
 )
 
 // TestIntegration_BasicPublish tests basic message publishing to Kafka.
