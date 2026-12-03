@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/rdkcentral/wrp-go/v5"
 	"github.com/twmb/franz-go/pkg/kgo"
-	"github.com/xmidt-org/wrp-go/v5"
 )
 
 // DynamicConfig is the runtime-updatable configuration subset.

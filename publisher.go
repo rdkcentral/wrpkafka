@@ -13,11 +13,11 @@ import (
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/rdkcentral/eventor"
+	"github.com/rdkcentral/wrp-go/v5"
 	"github.com/twmb/franz-go/pkg/kgo"
 	"github.com/twmb/franz-go/pkg/sasl"
 	"github.com/twmb/franz-go/plugin/kprom"
-	"github.com/xmidt-org/eventor"
-	"github.com/xmidt-org/wrp-go/v5"
 )
 
 // PublishEvent represents an event when a message has been published or failed to publish.
