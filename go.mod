@@ -4,13 +4,13 @@ go 1.26.5
 
 require (
 	github.com/prometheus/client_golang v1.25.0
+	github.com/rdkcentral/eventor v1.0.55
+	github.com/rdkcentral/wrp-go/v5 v5.4.9
 	github.com/stretchr/testify v1.12.1
 	github.com/testcontainers/testcontainers-go v0.45.0
 	github.com/testcontainers/testcontainers-go/modules/kafka v0.45.0
 	github.com/twmb/franz-go v1.22.3
 	github.com/twmb/franz-go/plugin/kprom v1.5.0
-	github.com/xmidt-org/eventor v1.0.52
-	github.com/xmidt-org/wrp-go/v5 v5.4.7
 )
 
 require (

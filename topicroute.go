@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"sync/atomic"
 
-	"github.com/xmidt-org/wrp-go/v5"
+	"github.com/rdkcentral/wrp-go/v5"
 )
 
 // TopicRoute defines a single routing rule that maps event type patterns to Kafka topics.
