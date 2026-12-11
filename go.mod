@@ -5,7 +5,7 @@ go 1.26.5
 require (
 	github.com/prometheus/client_golang v1.25.0
 	github.com/rdkcentral/eventor v1.0.55
-	github.com/rdkcentral/wrp-go/v5 v5.4.9
+	github.com/rdkcentral/wrp-go/v5 v5.4.10
 	github.com/stretchr/testify v1.12.1
 	github.com/testcontainers/testcontainers-go v0.45.0
 	github.com/testcontainers/testcontainers-go/modules/kafka v0.45.0
